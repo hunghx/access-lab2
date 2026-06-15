@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 
 <head>
@@ -40,8 +40,6 @@
       <li><a href="#section-p11" class="nav-link">11. Report thống kê NV</a></li>
       <li><a href="#section-p12" class="nav-link">12. Xuất PDF</a></li>
       <li class="nav-separator">ĐÁNH GIÁ</li>
-      <li><a href="#section-submit" class="nav-link">📤 Nộp bài</a></li>
-      <li><a href="#section-score" class="nav-link">⭐ Tiêu chí</a></li>
       <li><a href="#section-extend" class="nav-link">🚀 Mở rộng</a></li>
       <li><a href="#section-summary" class="nav-link">✅ Tổng kết</a></li>
     </ul>
@@ -1238,89 +1236,6 @@
       <div class="callout callout-success">
         <strong>✅ Kết quả cần đạt:</strong> 2 file PDF được tạo, có thể mở và đọc được bằng PDF viewer. Kiểm tra số liệu
         doanh thu khớp với dữ liệu trong Query.
-      </div>
-    </section>
-
-    <!-- ========== NỘP BÀI ========== -->
-    <section class="doc-section" id="section-submit">
-      <div class="section-label">Nộp bài</div>
-      <h2>📤 Yêu cầu nộp bài</h2>
-      <p>Học viên cần nộp <strong>3 sản phẩm</strong> sau khi hoàn thành bài thực hành:</p>
-      <div class="submit-cards submit-cards-3">
-        <div class="submit-card">
-          <div class="submit-icon">🗄️</div>
-          <div>
-            <div class="submit-title">File Access Database</div>
-            <div class="code-inline">QuanLyBanHang.accdb</div>
-            <p>Chứa: 2 bảng, Relationship, 4 Query, Form ComboBox, 2 Report.</p>
-          </div>
-        </div>
-        <div class="submit-card">
-          <div class="submit-icon">📄</div>
-          <div>
-            <div class="submit-title">PDF Doanh thu NV</div>
-            <div class="code-inline">BaoCaoDoanhThuNhanVien.pdf</div>
-            <p>Xuất từ Report <code>rptDoanhThuNhanVien</code>.</p>
-          </div>
-        </div>
-        <div class="submit-card">
-          <div class="submit-icon">📋</div>
-          <div>
-            <div class="submit-title">PDF Xếp loại đơn hàng</div>
-            <div class="code-inline">BaoCaoXepLoaiDonHang.pdf</div>
-            <p>Xuất từ Report <code>rptXepLoaiDonHang</code>.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="submit-drive-box">
-        <div class="submit-drive-info">
-          <div class="submit-drive-title">📁 Cách đặt tên thư mục trên Drive</div>
-          <div class="submit-drive-format">
-            <span class="drive-tag">MaSinhVien</span>
-            <span class="drive-sep">_</span>
-            <span class="drive-tag drive-tag-name">TenSinhVien</span>
-            <span class="drive-sep">_</span>
-            <span class="drive-tag drive-tag-lab">BTTH</span>
-          </div>
-          <div class="submit-drive-example">Ví dụ: <code>SV001_NguyenVanAn_BTTH</code></div>
-        </div>
-        <a href="#" target="_blank" rel="noopener noreferrer" id="btn-submit-main" class="btn-submit-main">
-          <span class="btn-submit-icon">📤</span>
-          <span>
-            <strong>Nộp bài tại đây</strong>
-            <small>Google Drive</small>
-          </span>
-          <span class="btn-submit-arrow">→</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ========== ĐÁNH GIÁ ========== -->
-    <section class="doc-section" id="section-score">
-      <div class="section-label">Đánh giá</div>
-      <h2>⭐ Tiêu chí đánh giá (10 điểm)</h2>
-      <div class="score-list">
-        <div class="score-item"><span class="score-name">Tạo đúng 2 bảng với đầy đủ trường và kiểu dữ liệu</span><span
-            class="score-pt">1.5 điểm</span></div>
-        <div class="score-item"><span class="score-name">Thiết lập đúng Relationship 1-∞ có Referential
-            Integrity</span><span class="score-pt">1 điểm</span></div>
-        <div class="score-item"><span class="score-name">Nhập đầy đủ dữ liệu mẫu (≥ 5 NV, ≥ 12 đơn hàng)</span><span
-            class="score-pt">0.5 điểm</span></div>
-        <div class="score-item"><span class="score-name">Query JOIN hiển thị đúng thông tin 2 bảng</span><span
-            class="score-pt">1.5 điểm</span></div>
-        <div class="score-item"><span class="score-name">Query tính DoanhThu và HoaHong đúng công thức</span><span
-            class="score-pt">1 điểm</span></div>
-        <div class="score-item"><span class="score-name">Query IIF() xếp loại đúng Lớn/Trung bình/Nhỏ</span><span
-            class="score-pt">1 điểm</span></div>
-        <div class="score-item"><span class="score-name">Query GROUP BY thống kê doanh thu đúng theo NV</span><span
-            class="score-pt">1 điểm</span></div>
-        <div class="score-item"><span class="score-name">Form ComboBox chọn NV hoạt động, có 3 nút lệnh</span><span
-            class="score-pt">1.5 điểm</span></div>
-        <div class="score-item"><span class="score-name">2 Report có nhóm dữ liệu và dòng tổng cộng, xuất
-            PDF</span><span class="score-pt">1 điểm</span></div>
-        <div class="score-item total"><span class="score-name"><strong>Tổng</strong></span><span
-            class="score-pt"><strong>10 điểm</strong></span></div>
       </div>
     </section>
 
