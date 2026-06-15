@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thực Hành Microsoft Access Nâng Cao – Quản Lý Bán Hàng</title>
+  <meta name="description"
+    content="Bài thực hành Access nâng cao: Xây dựng hệ thống quản lý bán hàng với 2 bảng có quan hệ, Query JOIN, IIF, Form ComboBox, Report tổng hợp doanh thu." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== SIDEBAR ===== -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Microsoft_Access_2013-2019_logo.svg" alt="Access"
+        width="32" />
+      <span>Access Nâng Cao</span>
+    </div>
+    <ul class="nav-list" id="nav-list">
+      <li><a href="#section-overview" class="nav-link active">📋 Tổng quan</a></li>
+      <li><a href="#section-objective" class="nav-link">🎯 Mục tiêu</a></li>
+      <li><a href="#section-context" class="nav-link">📦 Bối cảnh</a></li>
+      <li><a href="#section-erd" class="nav-link">🔗 Sơ đồ CSDL</a></li>
+      <li class="nav-separator">PHẦN THỰC HÀNH</li>
+      <li><a href="#section-p1" class="nav-link">1. Tạo CSDL & 2 bảng</a></li>
+      <li><a href="#section-p2" class="nav-link">2. Thiết lập Relationship</a></li>
+      <li><a href="#section-p3" class="nav-link">3. Nhập dữ liệu mẫu</a></li>
+      <li><a href="#section-p4" class="nav-link">4. Query JOIN 2 bảng</a></li>
+      <li><a href="#section-p5" class="nav-link">5. Query tính doanh thu</a></li>
+      <li><a href="#section-p6" class="nav-link">6. Query IIF xếp loại</a></li>
+      <li><a href="#section-p7" class="nav-link">7. Query thống kê nhóm</a></li>
+      <li><a href="#section-p8" class="nav-link">8. Form ComboBox</a></li>
+      <li><a href="#section-p9" class="nav-link">9. Chỉnh sửa Form</a></li>
+      <li><a href="#section-p10" class="nav-link">10. Report doanh thu</a></li>
+      <li><a href="#section-p11" class="nav-link">11. Report thống kê NV</a></li>
+      <li><a href="#section-p12" class="nav-link">12. Xuất PDF</a></li>
+      <li class="nav-separator">ĐÁNH GIÁ</li>
+      <li><a href="#section-submit" class="nav-link">📤 Nộp bài</a></li>
+      <li><a href="#section-score" class="nav-link">⭐ Tiêu chí</a></li>
+      <li><a href="#section-extend" class="nav-link">🚀 Mở rộng</a></li>
+      <li><a href="#section-summary" class="nav-link">✅ Tổng kết</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== TOPBAR ===== -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">☰</button>
+    <div class="topbar-title">
+      <span class="topbar-badge topbar-badge-adv">Nâng Cao</span>
+      Bài Thực Hành: Quản Lý Bán Hàng
+    </div>
+    <div class="topbar-meta">
+      <span>⏱ 4 giờ</span>
+      <span>📁 Access 2016+</span>
+      <span class="diff-badge">🔥 Intermediate</span>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="main-content">
+
+    <!-- HERO -->
+    <section class="hero" id="section-overview">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="breadcrumb">Trung tâm đào tạo RE · Microsoft Access Nâng Cao</div>
+          <h1>Xây Dựng Hệ Thống Quản Lý Bán Hàng</h1>
+          <p class="hero-desc">Bài thực hành nâng cao: thiết kế CSDL <strong>2 bảng có quan hệ</strong>, viết Query
+            JOIN, tính toán doanh thu, dùng hàm <code>IIF()</code> xếp loại, tạo Form ComboBox tra cứu và Report tổng
+            hợp theo nhân viên.</p>
+          <div class="hero-badges">
+            <span class="chip chip-red">⏱ Thời lượng: 4 giờ</span>
+            <span class="chip chip-purple">🛠 Access 2016/2019/2021/365</span>
+            <span class="chip chip-green">🎓 Intermediate Level</span>
+          </div>
+          <div class="prereq-box">
+            <span class="prereq-label">⚠️ Yêu cầu tiên quyết:</span>
+            Đã hoàn thành bài thực hành cơ bản (Quản lý Học viên) — biết tạo Table, Query đơn, Form Wizard, Report
+            Wizard.
+          </div>
+        </div>
+        <div class="hero-components">
+          <div class="comp-card comp-adv">🔗<span>Relationship</span></div>
+          <div class="comp-card comp-adv">⚙️<span>JOIN Query</span></div>
+          <div class="comp-card comp-adv">🧮<span>IIF / Group By</span></div>
+          <div class="comp-card comp-adv">📊<span>Report nâng cao</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC TIÊU -->
+    <section class="doc-section" id="section-objective">
+      <div class="section-label">Mục tiêu</div>
+      <h2>🎯 Mục tiêu bài học</h2>
+      <p>Sau khi hoàn thành bài thực hành này, học viên có thể:</p>
+      <div class="objective-grid">
+        <div class="obj-card"><span class="obj-num">01</span>
+          <p>Thiết kế CSDL <strong>nhiều bảng</strong> có quan hệ khóa ngoại (Foreign Key).</p>
+        </div>
+        <div class="obj-card"><span class="obj-num">02</span>
+          <p>Thiết lập <strong>Relationship</strong> (quan hệ 1-nhiều) giữa các bảng trong Access.</p>
+        </div>
+        <div class="obj-card"><span class="obj-num">03</span>
+          <p>Viết Query <strong>JOIN</strong> để kết hợp dữ liệu từ nhiều bảng.</p>
+        </div>
+        <div class="obj-card"><span class="obj-num">04</span>
+          <p>Tạo <strong>Calculated Field</strong> phức tạp: doanh thu, hoa hồng, xếp loại.</p>
+        </div>
+        <div class="obj-card"><span class="obj-num">05</span>
+          <p>Dùng hàm <strong>IIF()</strong> (IF tức thời) để phân loại dữ liệu trong Query.</p>
+        </div>
+        <div class="obj-card"><span class="obj-num">06</span>
+          <p>Dùng <strong>GROUP BY / Totals</strong> để thống kê doanh thu theo nhân viên.</p>
+        </div>
+        <div class="obj-card"><span class="obj-num">07</span>
+          <p>Tạo Form nhập liệu có <strong>ComboBox</strong> tra cứu liên kết giữa 2 bảng.</p>
+        </div>
+        <div class="obj-card"><span class="obj-num">08</span>
+          <p>Tạo Report có <strong>nhóm dữ liệu và tổng cộng</strong> (Sum, Count) theo nhân viên.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BỐI CẢNH -->
+    <section class="doc-section" id="section-context">
+      <div class="section-label">Bối cảnh</div>
+      <h2>📦 Bối cảnh bài toán</h2>
+      <div class="callout callout-info">
+        Công ty <strong>TechStore</strong> cần xây dựng hệ thống quản lý đơn bán hàng. Mỗi nhân viên kinh doanh phụ
+        trách nhiều đơn hàng và nhận hoa hồng theo doanh số.
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>Hai bảng dữ liệu:</h3>
+          <ul class="styled-list">
+            <li><strong>tblNhanVien</strong> — Thông tin nhân viên kinh doanh</li>
+            <li><strong>tblDonHang</strong> — Thông tin từng đơn hàng bán</li>
+            <li>Quan hệ: Mỗi nhân viên có <em>nhiều</em> đơn hàng</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Yêu cầu hệ thống:</h3>
+          <ul class="styled-list">
+            <li>Tra cứu đơn hàng kèm tên nhân viên phụ trách</li>
+            <li>Tính doanh thu và hoa hồng từng đơn</li>
+            <li>Xếp loại đơn hàng theo giá trị (Lớn / Trung bình / Nhỏ)</li>
+            <li>Thống kê tổng doanh thu theo từng nhân viên</li>
+            <li>Form nhập đơn hàng có ComboBox chọn nhân viên</li>
+            <li>Report in doanh thu nhóm theo nhân viên + tổng cộng</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SƠ ĐỒ ERD -->
+    <section class="doc-section" id="section-erd">
+      <div class="section-label">Thiết kế CSDL</div>
+      <h2>🔗 Sơ đồ quan hệ (ERD)</h2>
+      <p>Hệ thống gồm <strong>2 bảng</strong> liên kết qua trường <code>MaNV</code>:</p>
+
+      <div class="erd-container">
+        <div class="erd-table">
+          <div class="erd-table-header erd-blue">📁 tblNhanVien</div>
+          <div class="erd-field erd-pk">🔑 MaNV <span class="erd-type">Short Text (PK)</span></div>
+          <div class="erd-field">HoTen <span class="erd-type">Short Text</span></div>
+          <div class="erd-field">PhongBan <span class="erd-type">Short Text</span></div>
+          <div class="erd-field">NgayVaoLam <span class="erd-type">Date/Time</span></div>
+          <div class="erd-field">MucLuongCoBan <span class="erd-type">Currency</span></div>
+          <div class="erd-field">TyLeHoaHong <span class="erd-type">Number (Double)</span></div>
+        </div>
+
+        <div class="erd-relation">
+          <div class="erd-rel-line">
+            <span class="erd-rel-label">1</span>
+            <div class="erd-rel-bar"></div>
+            <span class="erd-rel-label">∞</span>
+          </div>
+          <div class="erd-rel-name">Nhân viên → Đơn hàng</div>
+        </div>
+
+        <div class="erd-table">
+          <div class="erd-table-header erd-purple">📁 tblDonHang</div>
+          <div class="erd-field erd-pk">🔑 MaDH <span class="erd-type">Short Text (PK)</span></div>
+          <div class="erd-field erd-fk">🔗 MaNV <span class="erd-type">Short Text (FK)</span></div>
+          <div class="erd-field">NgayBan <span class="erd-type">Date/Time</span></div>
+          <div class="erd-field">TenSanPham <span class="erd-type">Short Text</span></div>
+          <div class="erd-field">SoLuong <span class="erd-type">Number (Integer)</span></div>
+          <div class="erd-field">DonGia <span class="erd-type">Currency</span></div>
+          <div class="erd-field">TinhTrang <span class="erd-type">Short Text</span></div>
+        </div>
+      </div>
+
+      <div class="callout callout-warning">
+        <strong>⚠️ Khái niệm quan trọng:</strong> Trường <code>MaNV</code> trong <code>tblDonHang</code> là
+        <strong>Foreign Key</strong> (khóa ngoại) — tham chiếu đến <strong>Primary Key</strong> <code>MaNV</code> trong
+        <code>tblNhanVien</code>. Điều này đảm bảo mỗi đơn hàng phải thuộc về một nhân viên hợp lệ.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 1: TẠO CSDL & 2 BẢNG ========== -->
+    <section class="doc-section" id="section-p1">
+      <div class="section-label">Phần 1</div>
+      <h2>💾 Tạo CSDL và thiết kế 2 bảng</h2>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Tạo Database mới</div>
+        <ol class="step-list">
+          <li>Mở <strong>Microsoft Access</strong>, chọn <strong>Blank database</strong>.</li>
+          <li>Đặt tên file:
+            <div class="code-inline">QuanLyBanHang.accdb</div>
+          </li>
+          <li>Chọn thư mục lưu và nhấn <span class="btn-sim btn-orange">Create</span>.</li>
+        </ol>
+      </div>
+
+      <h3>1.1. Tạo bảng tblNhanVien</h3>
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Thiết kế cấu trúc bảng Nhân Viên</div>
+        <ol class="step-list">
+          <li>Nhấn chuột phải vào bảng mặc định → <strong>Design View</strong> → đặt tên <code>tblNhanVien</code> →
+            <span class="btn-sim btn-blue">OK</span>.</li>
+          <li>Nhập các trường theo bảng dưới. Đặt <strong>Primary Key</strong> tại <code>MaNV</code>.</li>
+          <li>Nhấn <strong>Ctrl + S</strong> để lưu.</li>
+        </ol>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Field Name</th>
+              <th>Data Type</th>
+              <th>Field Properties</th>
+              <th>Mô tả</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="pk-row">
+              <td>🔑 <strong>MaNV</strong></td>
+              <td>Short Text</td>
+              <td>Size: 10, Required: Yes, Indexed: Yes (No Dup)</td>
+              <td>Mã nhân viên (Khóa chính)</td>
+            </tr>
+            <tr>
+              <td>HoTen</td>
+              <td>Short Text</td>
+              <td>Size: 100, Required: Yes</td>
+              <td>Họ tên nhân viên</td>
+            </tr>
+            <tr>
+              <td>PhongBan</td>
+              <td>Short Text</td>
+              <td>Size: 50, Required: Yes</td>
+              <td>Phòng ban</td>
+            </tr>
+            <tr>
+              <td>NgayVaoLam</td>
+              <td>Date/Time</td>
+              <td>Format: Short Date</td>
+              <td>Ngày bắt đầu làm việc</td>
+            </tr>
+            <tr>
+              <td>MucLuongCoBan</td>
+              <td>Currency</td>
+              <td>Format: Currency, Decimal: 0</td>
+              <td>Lương cơ bản (VNĐ)</td>
+            </tr>
+            <tr>
+              <td>TyLeHoaHong</td>
+              <td>Number</td>
+              <td>Field Size: Double, Validation Rule: &gt;=0 And &lt;=1</td>
+              <td>Tỷ lệ hoa hồng (0.0 – 1.0)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.2. Tạo bảng tblDonHang</h3>
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Thiết kế cấu trúc bảng Đơn Hàng</div>
+        <ol class="step-list">
+          <li>Chọn tab <strong>Create</strong> → <strong>Table Design</strong> (tạo bảng thiết kế mới).</li>
+          <li>Nhập các trường theo bảng dưới. Đặt <strong>Primary Key</strong> tại <code>MaDH</code>.</li>
+          <li>Lưu bảng với tên <code>tblDonHang</code>.</li>
+        </ol>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Field Name</th>
+              <th>Data Type</th>
+              <th>Field Properties</th>
+              <th>Mô tả</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="pk-row">
+              <td>🔑 <strong>MaDH</strong></td>
+              <td>Short Text</td>
+              <td>Size: 10, Required: Yes, Indexed: Yes (No Dup)</td>
+              <td>Mã đơn hàng (Khóa chính)</td>
+            </tr>
+            <tr class="fk-row">
+              <td>🔗 <strong>MaNV</strong></td>
+              <td>Short Text</td>
+              <td>Size: 10, Required: Yes</td>
+              <td>Mã nhân viên (Khóa ngoại → tblNhanVien)</td>
+            </tr>
+            <tr>
+              <td>NgayBan</td>
+              <td>Date/Time</td>
+              <td>Format: Short Date, Required: Yes</td>
+              <td>Ngày lập đơn hàng</td>
+            </tr>
+            <tr>
+              <td>TenSanPham</td>
+              <td>Short Text</td>
+              <td>Size: 150, Required: Yes</td>
+              <td>Tên sản phẩm</td>
+            </tr>
+            <tr>
+              <td>SoLuong</td>
+              <td>Number</td>
+              <td>Field Size: Integer, Validation Rule: &gt;=1</td>
+              <td>Số lượng bán</td>
+            </tr>
+            <tr>
+              <td>DonGia</td>
+              <td>Currency</td>
+              <td>Format: Currency, Validation Rule: &gt;0</td>
+              <td>Đơn giá mỗi sản phẩm</td>
+            </tr>
+            <tr>
+              <td>TinhTrang</td>
+              <td>Short Text</td>
+              <td>Size: 30, Default Value: "Đang xử lý"</td>
+              <td>Tình trạng đơn hàng</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="img-block">
+        <img src="img_blank_database.png" alt="Màn hình tạo Blank Database trong Access" loading="lazy" />
+        <div class="img-caption">📸 Màn hình tạo database mới – điền tên <strong>QuanLyBanHang.accdb</strong> và nhấn
+          Create</div>
+      </div>
+
+      <div class="img-block">
+        <img src="img_table_design_nv.png" alt="Design View của bảng tblNhanVien" loading="lazy" />
+        <div class="img-caption">📸 Design View của bảng <code>tblNhanVien</code> – biểu tượng 🔑 tại MaNV cho biết đây
+          là Primary Key</div>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Có 2 bảng <code>tblNhanVien</code> và <code>tblDonHang</code> trong
+        Navigation Pane, mỗi bảng có đầy đủ trường và Primary Key.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 2: RELATIONSHIP ========== -->
+    <section class="doc-section" id="section-p2">
+      <div class="section-label">Phần 2</div>
+      <h2>🔗 Thiết lập quan hệ giữa 2 bảng (Relationship)</h2>
+
+      <div class="callout callout-info">
+        💡 <strong>Tại sao cần Relationship?</strong> Relationship đảm bảo <em>toàn vẹn tham chiếu</em>: không thể nhập
+        đơn hàng với MaNV không tồn tại trong bảng nhân viên. Nó cũng giúp Access tự động JOIN khi tạo Query.
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Mở cửa sổ Relationships</div>
+        <ol class="step-list">
+          <li>Chọn tab <strong>Database Tools</strong> trên thanh Ribbon.</li>
+          <li>Nhấn nút <strong>Relationships</strong> (biểu tượng 2 bảng nối nhau).</li>
+          <li>Hộp thoại <strong>Show Table</strong> xuất hiện — thêm cả hai bảng <strong>tblNhanVien</strong> và
+            <strong>tblDonHang</strong>, nhấn <span class="btn-sim">Close</span>.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 2</span> Kéo tạo quan hệ</div>
+        <ol class="step-list">
+          <li>Trong cửa sổ Relationships, <strong>kéo</strong> trường <code>MaNV</code> từ bảng
+            <strong>tblNhanVien</strong> sang trường <code>MaNV</code> của <strong>tblDonHang</strong>.</li>
+          <li>Hộp thoại <strong>Edit Relationships</strong> xuất hiện. Kiểm tra:
+            <ul style="margin: 8px 0 0 20px;">
+              <li>Table/Query: <code>tblNhanVien</code> | Related Table: <code>tblDonHang</code></li>
+              <li>Relationship Type: <strong>One-To-Many</strong></li>
+            </ul>
+          </li>
+          <li>Tích chọn <strong>☑ Enforce Referential Integrity</strong> (bắt buộc toàn vẹn tham chiếu).</li>
+          <li>Tích chọn <strong>☑ Cascade Update Related Fields</strong>.</li>
+          <li>Nhấn <span class="btn-sim btn-orange">Create</span>.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 3</span> Lưu Relationship</div>
+        <ol class="step-list">
+          <li>Nhấn <strong>Ctrl + S</strong> để lưu sơ đồ Relationship.</li>
+          <li>Đóng cửa sổ Relationships.</li>
+        </ol>
+      </div>
+
+      <div class="img-block">
+        <img src="img_edit_relationship.png" alt="Hộp thoại Edit Relationships với Enforce Referential Integrity"
+          loading="lazy" />
+        <div class="img-caption">📸 Hộp thoại <strong>Edit Relationships</strong> – tích chọn <em>Enforce Referential
+            Integrity</em> để bật toàn vẹn tham chiếu</div>
+      </div>
+
+      <div class="img-block">
+        <img src="img_relationship_window.png" alt="Cửa sổ Relationships hiển thị quan hệ 1-nhiều giữa 2 bảng"
+          loading="lazy" />
+        <div class="img-caption">📸 Cửa sổ <strong>Relationships</strong> – đường nối <strong>1 → ∞</strong> giữa
+          tblNhanVien và tblDonHang qua trường MaNV</div>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Trong cửa sổ Relationships, thấy đường nối <strong>1 → ∞</strong> giữa
+        <code>tblNhanVien.MaNV</code> và <code>tblDonHang.MaNV</code>. Ký hiệu <strong>1</strong> ở phía nhân viên và
+        <strong>∞</strong> ở phía đơn hàng.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 3: NHẬP DỮ LIỆU ========== -->
+    <section class="doc-section" id="section-p3">
+      <div class="section-label">Phần 3</div>
+      <h2>✏️ Nhập dữ liệu mẫu</h2>
+
+      <div class="callout callout-warning">
+        <strong>⚠️ Lưu ý thứ tự nhập:</strong> Phải nhập dữ liệu vào <strong>tblNhanVien trước</strong>, sau đó mới nhập
+        <strong>tblDonHang</strong>. Vì tblDonHang chứa khóa ngoại tham chiếu đến tblNhanVien — nhân viên phải tồn tại
+        trước khi tạo đơn hàng.
+      </div>
+
+      <h3>3.1. Nhập dữ liệu bảng tblNhanVien (5 nhân viên)</h3>
+      <div class="table-wrap scrollable">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>MaNV</th>
+              <th>HoTen</th>
+              <th>PhongBan</th>
+              <th>NgayVaoLam</th>
+              <th>MucLuongCoBan</th>
+              <th>TyLeHoaHong</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NV001</td>
+              <td>Nguyễn Minh Tuấn</td>
+              <td>Kinh Doanh</td>
+              <td>01/03/2021</td>
+              <td class="num">12,000,000</td>
+              <td class="num">0.05</td>
+            </tr>
+            <tr>
+              <td>NV002</td>
+              <td>Trần Thị Lan Anh</td>
+              <td>Kinh Doanh</td>
+              <td>15/06/2020</td>
+              <td class="num">13,500,000</td>
+              <td class="num">0.06</td>
+            </tr>
+            <tr>
+              <td>NV003</td>
+              <td>Lê Quốc Hùng</td>
+              <td>Sale Online</td>
+              <td>20/01/2022</td>
+              <td class="num">11,000,000</td>
+              <td class="num">0.04</td>
+            </tr>
+            <tr>
+              <td>NV004</td>
+              <td>Phạm Thu Hương</td>
+              <td>Sale Online</td>
+              <td>10/09/2021</td>
+              <td class="num">12,500,000</td>
+              <td class="num">0.05</td>
+            </tr>
+            <tr>
+              <td>NV005</td>
+              <td>Đỗ Văn Khải</td>
+              <td>Kinh Doanh</td>
+              <td>05/12/2019</td>
+              <td class="num">15,000,000</td>
+              <td class="num">0.07</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.2. Nhập dữ liệu bảng tblDonHang (12 đơn hàng)</h3>
+      <div class="table-wrap scrollable">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>MaDH</th>
+              <th>MaNV</th>
+              <th>NgayBan</th>
+              <th>TenSanPham</th>
+              <th>SoLuong</th>
+              <th>DonGia</th>
+              <th>TinhTrang</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DH001</td>
+              <td>NV001</td>
+              <td>02/01/2024</td>
+              <td>Laptop Dell Inspiron 15</td>
+              <td class="num">2</td>
+              <td class="num">18,500,000</td>
+              <td><span class="status status-excellent">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td>DH002</td>
+              <td>NV002</td>
+              <td>05/01/2024</td>
+              <td>iPhone 15 Pro</td>
+              <td class="num">3</td>
+              <td class="num">28,990,000</td>
+              <td><span class="status status-excellent">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td>DH003</td>
+              <td>NV001</td>
+              <td>10/01/2024</td>
+              <td>Màn hình LG 27 inch</td>
+              <td class="num">5</td>
+              <td class="num">6,200,000</td>
+              <td><span class="status status-excellent">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td>DH004</td>
+              <td>NV003</td>
+              <td>12/01/2024</td>
+              <td>Tai nghe Sony WH-1000XM5</td>
+              <td class="num">4</td>
+              <td class="num">7,490,000</td>
+              <td><span class="status status-active">Đang xử lý</span></td>
+            </tr>
+            <tr>
+              <td>DH005</td>
+              <td>NV002</td>
+              <td>15/01/2024</td>
+              <td>MacBook Air M2</td>
+              <td class="num">1</td>
+              <td class="num">27,990,000</td>
+              <td><span class="status status-excellent">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td>DH006</td>
+              <td>NV004</td>
+              <td>18/01/2024</td>
+              <td>Samsung Galaxy Tab S9</td>
+              <td class="num">2</td>
+              <td class="num">16,990,000</td>
+              <td><span class="status status-active">Đang xử lý</span></td>
+            </tr>
+            <tr>
+              <td>DH007</td>
+              <td>NV005</td>
+              <td>20/01/2024</td>
+              <td>Máy in HP LaserJet</td>
+              <td class="num">3</td>
+              <td class="num">4,850,000</td>
+              <td><span class="status status-excellent">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td>DH008</td>
+              <td>NV003</td>
+              <td>22/01/2024</td>
+              <td>Bàn phím cơ Keychron K2</td>
+              <td class="num">6</td>
+              <td class="num">2,290,000</td>
+              <td><span class="status status-excellent">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td>DH009</td>
+              <td>NV005</td>
+              <td>25/01/2024</td>
+              <td>Laptop MSI Gaming GF63</td>
+              <td class="num">1</td>
+              <td class="num">22,490,000</td>
+              <td><span class="status status-need">Hủy đơn</span></td>
+            </tr>
+            <tr>
+              <td>DH010</td>
+              <td>NV001</td>
+              <td>28/01/2024</td>
+              <td>Chuột Logitech MX Master 3</td>
+              <td class="num">10</td>
+              <td class="num">1,890,000</td>
+              <td><span class="status status-excellent">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td>DH011</td>
+              <td>NV004</td>
+              <td>30/01/2024</td>
+              <td>iPad Pro 12.9 inch M2</td>
+              <td class="num">2</td>
+              <td class="num">32,990,000</td>
+              <td><span class="status status-excellent">Hoàn thành</span></td>
+            </tr>
+            <tr>
+              <td>DH012</td>
+              <td>NV002</td>
+              <td>31/01/2024</td>
+              <td>AirPods Pro 2nd Gen</td>
+              <td class="num">5</td>
+              <td class="num">6,490,000</td>
+              <td><span class="status status-active">Đang xử lý</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="img-block">
+        <img src="img_datasheet_data.png" alt="Bảng tblDonHang ở Datasheet View với 12 bản ghi" loading="lazy" />
+        <div class="img-caption">📸 Bảng <code>tblDonHang</code> ở <strong>Datasheet View</strong> sau khi nhập đủ 12
+          đơn hàng mẫu</div>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> <code>tblNhanVien</code> có 5 bản ghi, <code>tblDonHang</code> có 12 bản
+        ghi. Nếu nhập MaNV không tồn tại trong tblNhanVien, Access sẽ báo lỗi vi phạm Referential Integrity.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 4: QUERY JOIN ========== -->
+    <section class="doc-section" id="section-p4">
+      <div class="section-label">Phần 4</div>
+      <h2>🔍 Query JOIN 2 bảng – Danh sách đơn hàng đầy đủ</h2>
+
+      <div class="callout callout-info">
+        💡 <strong>JOIN là gì?</strong> JOIN kết hợp dữ liệu từ 2 bảng dựa trên trường chung (<code>MaNV</code>). Kết
+        quả sẽ hiển thị cả thông tin đơn hàng lẫn tên nhân viên phụ trách trong cùng một Query.
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Tạo Query Design và thêm cả 2 bảng</div>
+        <ol class="step-list">
+          <li>Chọn tab <strong>Create</strong> → <strong>Query Design</strong>.</li>
+          <li>Trong hộp thoại <strong>Show Table</strong>, thêm <strong>tblNhanVien</strong>.</li>
+          <li>Tiếp tục thêm <strong>tblDonHang</strong>.</li>
+          <li>Nhấn <span class="btn-sim">Close</span>. Bạn sẽ thấy <strong>đường nối tự động</strong> giữa MaNV của 2
+            bảng (nhờ Relationship đã thiết lập).</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 2</span> Chọn các trường hiển thị</div>
+        <p>Kéo hoặc nhấp đôi vào các trường sau (chú ý lấy từ đúng bảng):</p>
+        <div class="field-tags">
+          <span class="field-tag field-blue">tblDonHang.MaDH</span>
+          <span class="field-tag field-blue">tblDonHang.NgayBan</span>
+          <span class="field-tag field-green">tblNhanVien.HoTen</span>
+          <span class="field-tag field-green">tblNhanVien.PhongBan</span>
+          <span class="field-tag field-blue">tblDonHang.TenSanPham</span>
+          <span class="field-tag field-blue">tblDonHang.SoLuong</span>
+          <span class="field-tag field-blue">tblDonHang.DonGia</span>
+          <span class="field-tag field-blue">tblDonHang.TinhTrang</span>
+        </div>
+        <div class="callout callout-info" style="margin-top: 12px;">
+          💡 Các tag <span class="field-tag-inline field-blue-inline">xanh dương</span> = lấy từ <code>tblDonHang</code>
+          | <span class="field-tag-inline field-green-inline">xanh lá</span> = lấy từ <code>tblNhanVien</code>
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 3</span> Chạy và lưu Query</div>
+        <ol class="step-list">
+          <li>Nhấn <strong>Run</strong> (<span class="inline-icon">❗</span>) — kết quả hiển thị 12 đơn hàng kèm tên nhân
+            viên.</li>
+          <li>Kiểm tra: cột <strong>HoTen</strong> hiển thị đúng tên nhân viên cho từng đơn.</li>
+          <li>Lưu Query với tên:
+            <div class="code-inline">qryDonHangDayDu</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="img-block">
+        <img src="img_query_join.png" alt="Query Design View với JOIN 2 bảng tblNhanVien và tblDonHang"
+          loading="lazy" />
+        <div class="img-caption">📸 <strong>Query Design View</strong> – đường JOIN tự động xuất hiện nối MaNV của 2
+          bảng. Kéo trường từ cả 2 bảng vào lưới bên dưới.</div>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Query <code>qryDonHangDayDu</code> hiển thị 12 dòng với đầy đủ thông tin đơn
+        hàng kèm Họ Tên và Phòng Ban của nhân viên phụ trách.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 5: QUERY TÍNH DOANH THU ========== -->
+    <section class="doc-section" id="section-p5">
+      <div class="section-label">Phần 5</div>
+      <h2>🧮 Query tính Doanh Thu và Hoa Hồng</h2>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Tạo Query từ Query qryDonHangDayDu</div>
+        <ol class="step-list">
+          <li>Chọn <strong>Create</strong> → <strong>Query Design</strong>.</li>
+          <li>Trong <strong>Show Table</strong>, chuyển sang tab <strong>Queries</strong>.</li>
+          <li>Thêm query <strong>qryDonHangDayDu</strong> làm nguồn dữ liệu, nhấn <span class="btn-sim">Close</span>.
+          </li>
+          <li>Thêm các trường: <span class="field-tag-inline">MaDH</span> <span class="field-tag-inline">NgayBan</span>
+            <span class="field-tag-inline">HoTen</span> <span class="field-tag-inline">TenSanPham</span> <span
+              class="field-tag-inline">SoLuong</span> <span class="field-tag-inline">DonGia</span></li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 2</span> Tạo trường tính DoanhThu</div>
+        <p>Tại cột trống trong lưới Query, dòng <strong>Field</strong>, nhập:</p>
+        <div class="code-block">
+          <span class="kw">DoanhThu</span>: <span class="var">[SoLuong]</span> * <span class="var">[DonGia]</span>
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 3</span> Tạo trường tính HoaHong</div>
+        <p>Cần JOIN thêm bảng <code>tblNhanVien</code> để lấy <code>TyLeHoaHong</code>. Thay vào đó, ta dùng lại trường
+          từ nguồn. Tại cột trống kế tiếp, nhập:</p>
+        <div class="code-block">
+          <span class="kw">HoaHong</span>: <span class="var">[SoLuong]</span> * <span class="var">[DonGia]</span> *
+          <span class="var">[TyLeHoaHong]</span>
+        </div>
+        <div class="callout callout-warning" style="margin-top: 12px;">
+          <strong>⚠️ Lưu ý:</strong> Để dùng được <code>[TyLeHoaHong]</code>, bạn cần thêm <strong>tblNhanVien</strong>
+          vào query này hoặc thêm trường <code>TyLeHoaHong</code> vào <code>qryDonHangDayDu</code> trước. Hãy quay lại
+          sửa <code>qryDonHangDayDu</code> và thêm trường <code>TyLeHoaHong</code> từ <code>tblNhanVien</code>.
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 4</span> Chạy và lưu</div>
+        <ol class="step-list">
+          <li>Nhấn <strong>Run</strong> (<span class="inline-icon">❗</span>).</li>
+          <li>Kiểm tra cột <strong>DoanhThu</strong> = SoLuong × DonGia và <strong>HoaHong</strong> = DoanhThu ×
+            TyLeHoaHong.</li>
+          <li>Lưu Query với tên:
+            <div class="code-inline">qryDoanhThuHoaHong</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Query <code>qryDoanhThuHoaHong</code> có cột <strong>DoanhThu</strong> và
+        <strong>HoaHong</strong> được tính toán đúng cho từng đơn hàng.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 6: QUERY IIF XẾP LOẠI ========== -->
+    <section class="doc-section" id="section-p6">
+      <div class="section-label">Phần 6</div>
+      <h2>⚡ Query dùng hàm IIF() xếp loại đơn hàng</h2>
+
+      <div class="callout callout-info">
+        💡 <strong>Hàm IIF() trong Access:</strong><br>
+        <code>IIF(điều kiện, giá_trị_nếu_đúng, giá_trị_nếu_sai)</code><br>
+        Tương tự hàm IF trong Excel. Có thể lồng nhiều IIF để tạo nhiều nhánh điều kiện.
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Tạo Query từ qryDoanhThuHoaHong</div>
+        <ol class="step-list">
+          <li>Chọn <strong>Create</strong> → <strong>Query Design</strong>.</li>
+          <li>Thêm query <strong>qryDoanhThuHoaHong</strong> làm nguồn.</li>
+          <li>Thêm các trường: <span class="field-tag-inline">MaDH</span> <span class="field-tag-inline">HoTen</span>
+            <span class="field-tag-inline">TenSanPham</span> <span class="field-tag-inline">DoanhThu</span></li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 2</span> Tạo trường XepLoai dùng IIF lồng nhau</div>
+        <p>Tại cột trống, dòng <strong>Field</strong>, nhập công thức <strong>IIF lồng nhau</strong> sau:</p>
+        <div class="code-block">
+          <span class="kw">XepLoai</span>: IIF(<span class="var">[DoanhThu]</span> &gt;= 50000000, <span
+            class="str">"Lớn"</span>,
+          IIF(<span class="var">[DoanhThu]</span> &gt;= 20000000, <span class="str">"Trung bình"</span>, <span
+            class="str">"Nhỏ"</span>))
+        </div>
+        <div class="callout callout-info" style="margin-top: 12px;">
+          <strong>Giải thích logic:</strong><br>
+          • DoanhThu ≥ 50,000,000 → <strong>"Lớn"</strong><br>
+          • DoanhThu ≥ 20,000,000 (và &lt; 50tr) → <strong>"Trung bình"</strong><br>
+          • DoanhThu &lt; 20,000,000 → <strong>"Nhỏ"</strong>
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 3</span> Lọc chỉ hiển thị đơn hàng "Hoàn thành"</div>
+        <ol class="step-list">
+          <li>Thêm trường <span class="field-tag-inline">TinhTrang</span> vào lưới Query.</li>
+          <li>Tại dòng <strong>Criteria</strong> của cột <strong>TinhTrang</strong>, nhập:
+            <div class="code-block"><span class="kw">"Hoàn thành"</span></div>
+          </li>
+          <li>Tại dòng <strong>Show</strong> của cột TinhTrang: <strong>bỏ tick</strong> (ẩn cột này trong kết quả).
+          </li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 4</span> Chạy và lưu</div>
+        <ol class="step-list">
+          <li>Nhấn <strong>Run</strong>. Kết quả chỉ hiển thị đơn "Hoàn thành" với cột XepLoai.</li>
+          <li>Lưu tên:
+            <div class="code-inline">qryXepLoaiDonHang</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="img-block">
+        <img src="img_query_iif.png" alt="Query Design View với hàm IIF lồng nhau trong trường XepLoai"
+          loading="lazy" />
+        <div class="img-caption">📸 Công thức <strong>IIF() lồng nhau</strong> trong dòng Field của cột XepLoai – phân
+          loại đơn hàng theo giá trị DoanhThu</div>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Query <code>qryXepLoaiDonHang</code> hiển thị đơn hàng hoàn thành với cột
+        <strong>XepLoai</strong> ghi rõ "Lớn", "Trung bình", hoặc "Nhỏ" theo giá trị doanh thu.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 7: QUERY THỐNG KÊ GROUP BY ========== -->
+    <section class="doc-section" id="section-p7">
+      <div class="section-label">Phần 7</div>
+      <h2>📈 Query thống kê doanh thu theo nhân viên (GROUP BY)</h2>
+
+      <div class="callout callout-info">
+        💡 <strong>Chức năng Totals (Group By):</strong> Trong Query Design, nhấn nút <strong>Totals</strong> (Σ) trên
+        Ribbon để bật dòng <em>Total</em>. Dòng này cho phép dùng <strong>Sum, Count, Avg, Max, Min</strong> để tổng hợp
+        dữ liệu theo nhóm.
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Tạo Query và bật Totals</div>
+        <ol class="step-list">
+          <li>Chọn <strong>Create</strong> → <strong>Query Design</strong>.</li>
+          <li>Thêm <strong>qryDoanhThuHoaHong</strong> làm nguồn.</li>
+          <li>Trên Ribbon tab <strong>Design</strong>, nhấn nút <strong>Totals</strong> (biểu tượng Σ) — dòng
+            <strong>Total</strong> xuất hiện trong lưới.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 2</span> Thiết lập Group By và hàm tổng hợp</div>
+        <div class="table-wrap" style="margin-top: 12px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Dòng Total</th>
+                <th>Ý nghĩa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>HoTen</code></td>
+                <td><strong>Group By</strong></td>
+                <td>Nhóm kết quả theo từng nhân viên</td>
+              </tr>
+              <tr>
+                <td><code>PhongBan</code></td>
+                <td><strong>Group By</strong></td>
+                <td>Thêm phòng ban để hiển thị</td>
+              </tr>
+              <tr>
+                <td><code>MaDH</code></td>
+                <td><strong>Count</strong></td>
+                <td>Đếm số đơn hàng của mỗi NV</td>
+              </tr>
+              <tr>
+                <td><code>DoanhThu</code></td>
+                <td><strong>Sum</strong></td>
+                <td>Tổng doanh thu của mỗi NV</td>
+              </tr>
+              <tr>
+                <td><code>HoaHong</code></td>
+                <td><strong>Sum</strong></td>
+                <td>Tổng hoa hồng nhận được</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 3</span> Đổi tên cột kết quả</div>
+        <p>Để đặt tiêu đề cột dễ đọc hơn, sửa dòng <strong>Field</strong> thành dạng <code>TenHienThi: TenTruong</code>:
+        </p>
+        <div class="code-block">
+          <span class="kw">SoDon</span>: <span class="var">MaDH</span> (Total: Count)<br>
+          <span class="kw">TongDoanhThu</span>: <span class="var">DoanhThu</span> (Total: Sum)<br>
+          <span class="kw">TongHoaHong</span>: <span class="var">HoaHong</span> (Total: Sum)
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 4</span> Sắp xếp và lưu</div>
+        <ol class="step-list">
+          <li>Tại cột <strong>TongDoanhThu</strong>, dòng <strong>Sort</strong>: chọn <strong>Descending</strong> (nhân
+            viên doanh thu cao nhất ở trên).</li>
+          <li>Nhấn <strong>Run</strong> để kiểm tra kết quả.</li>
+          <li>Lưu tên:
+            <div class="code-inline">qryThongKeDoanhThuNhanVien</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="img-block">
+        <img src="img_query_totals.png" alt="Query Design với dòng Totals hiển thị Group By và Sum" loading="lazy" />
+        <div class="img-caption">📸 Dòng <strong>Total</strong> trong Query Design – Group By cho HoTen/PhongBan, Sum
+          cho DoanhThu/HoaHong, Count cho MaDH. Nhấn Σ trên Ribbon để bật dòng này.</div>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Query <code>qryThongKeDoanhThuNhanVien</code> hiển thị 5 dòng (mỗi nhân viên
+        1 dòng) với tổng số đơn, tổng doanh thu và tổng hoa hồng, sắp xếp từ doanh thu cao đến thấp.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 8: FORM COMBOBOX ========== -->
+    <section class="doc-section" id="section-p8">
+      <div class="section-label">Phần 8</div>
+      <h2>📝 Tạo Form nhập đơn hàng có ComboBox</h2>
+
+      <div class="callout callout-info">
+        💡 <strong>ComboBox là gì?</strong> ComboBox là ô nhập liệu dạng dropdown — người dùng click để chọn từ danh
+        sách thay vì gõ thủ công. Trong bài này, ComboBox sẽ hiển thị danh sách <strong>Mã NV – Tên nhân viên</strong>
+        để người dùng chọn khi nhập đơn hàng mới.
+      </div>
+
+      <h3>8.1. Tạo Form bằng Form Wizard</h3>
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Chạy Form Wizard cho tblDonHang</div>
+        <ol class="step-list">
+          <li>Chọn tab <strong>Create</strong> → <strong>Form Wizard</strong>.</li>
+          <li>Chọn nguồn: <code>Table: tblDonHang</code>.</li>
+          <li>Thêm tất cả các trường (nhấn <span class="btn-sim">>></span>).</li>
+          <li>Bố cục: <strong>Columnar</strong>. Nhấn <span class="btn-sim btn-blue">Next</span>.</li>
+          <li>Đặt tên Form: <div class="code-inline">frmNhapDonHang</div>
+          </li>
+          <li>Chọn <strong>Modify the form's design</strong> → nhấn <span class="btn-sim btn-orange">Finish</span> (mở
+            ngay Design View).</li>
+        </ol>
+      </div>
+
+      <h3>8.2. Thay thế ô MaNV bằng ComboBox</h3>
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 2</span> Xóa Textbox MaNV và thêm ComboBox</div>
+        <ol class="step-list">
+          <li>Trong Design View, nhấp vào ô Textbox đang liên kết với trường <code>MaNV</code> và nhấn
+            <strong>Delete</strong> để xóa (chỉ xóa Textbox, không xóa Label "MaNV").</li>
+          <li>Trên Ribbon tab <strong>Design</strong>, chọn công cụ <strong>Combo Box</strong> (biểu tượng danh sách kéo
+            xuống).</li>
+          <li>Kéo vẽ ComboBox vào vị trí của Textbox vừa xóa — Wizard ComboBox tự động mở.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 3</span> Cấu hình ComboBox Wizard</div>
+        <ol class="step-list">
+          <li>Bước 1 Wizard: chọn <strong>"I want the combo box to look up values in a table or query"</strong> → <span
+              class="btn-sim btn-blue">Next</span>.</li>
+          <li>Bước 2: chọn <strong>Table: tblNhanVien</strong> → <span class="btn-sim btn-blue">Next</span>.</li>
+          <li>Bước 3: thêm 2 trường <span class="field-tag-inline">MaNV</span> và <span
+              class="field-tag-inline">HoTen</span> → <span class="btn-sim btn-blue">Next</span>.</li>
+          <li>Bước 4: chọn sắp xếp theo <strong>HoTen Ascending</strong> → <span class="btn-sim btn-blue">Next</span>.
+          </li>
+          <li>Bước 5: tích <strong>"Hide key column (recommended)"</strong> → <span
+              class="btn-sim btn-blue">Next</span>.</li>
+          <li>Bước 6: chọn <strong>"Store that value in this field"</strong> → chọn <strong>MaNV</strong> → <span
+              class="btn-sim btn-blue">Next</span>.</li>
+          <li>Bước 7: nhập nhãn ComboBox: <div class="code-inline">Nhân viên phụ trách:</div>
+          </li>
+          <li>Nhấn <span class="btn-sim btn-orange">Finish</span>.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 4</span> Thêm tiêu đề và lưu Form</div>
+        <ol class="step-list">
+          <li>Thêm Label tiêu đề ở Form Header: <div class="code-inline">FORM NHẬP ĐƠN HÀNG – TECHSTORE</div>
+          </li>
+          <li>Định dạng: Font Size 16, Bold, căn giữa, màu chữ trắng.</li>
+          <li>Đặt màu nền Form Header: màu xanh đậm hoặc gradient.</li>
+          <li>Nhấn <strong>Ctrl + S</strong> để lưu.</li>
+        </ol>
+      </div>
+
+      <div class="img-block">
+        <img src="img_form_combobox.png" alt="Form frmNhapDonHang ở Design View với ComboBox chọn nhân viên"
+          loading="lazy" />
+        <div class="img-caption">📸 Form <code>frmNhapDonHang</code> ở <strong>Design View</strong> – ô "Nhân viên phụ
+          trách" là ComboBox (có mũi tên dropdown), 3 nút lệnh ở Form Footer</div>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Form <code>frmNhapDonHang</code> có ComboBox "Nhân viên phụ trách" — khi
+        click sẽ hiện danh sách tên nhân viên để chọn, và tự động lưu MaNV tương ứng.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 9: CHỈNH SỬA FORM ========== -->
+    <section class="doc-section" id="section-p9">
+      <div class="section-label">Phần 9</div>
+      <h2>🎨 Chỉnh sửa và hoàn thiện Form</h2>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Thêm nút lệnh (Command Button)</div>
+        <ol class="step-list">
+          <li>Trong Design View, chọn công cụ <strong>Button</strong> trên Ribbon.</li>
+          <li>Kéo vẽ một nút ở phần <strong>Form Footer</strong>. Command Button Wizard mở.</li>
+          <li>Category: <strong>Record Operations</strong> → Action: <strong>Save Record</strong> → <span
+              class="btn-sim btn-blue">Next</span>.</li>
+          <li>Chọn hiển thị <strong>Text</strong>: nhập <code>💾 Lưu đơn hàng</code> → <span
+              class="btn-sim btn-orange">Finish</span>.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 2</span> Thêm nút Thêm mới và Đóng Form</div>
+        <ol class="step-list">
+          <li>Thêm Button thứ 2: Category <strong>Record Operations</strong> → Action <strong>Add New Record</strong> →
+            Text: <code>➕ Thêm đơn mới</code>.</li>
+          <li>Thêm Button thứ 3: Category <strong>Form Operations</strong> → Action <strong>Close Form</strong> → Text:
+            <code>✖ Đóng</code>.</li>
+          <li>Sắp xếp 3 nút thẳng hàng ngang bằng tính năng <strong>Align</strong> trong nhóm Arrange.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 3</span> Nhập thử dữ liệu qua Form</div>
+        <ol class="step-list">
+          <li>Chuyển sang <strong>Form View</strong> bằng nút View.</li>
+          <li>Nhấn <strong>➕ Thêm đơn mới</strong>, nhập thông tin đơn hàng mới:</li>
+        </ol>
+        <div class="table-wrap" style="margin-top: 12px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Trường</th>
+                <th>Giá trị mẫu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>MaDH</td>
+                <td><code>DH013</code></td>
+              </tr>
+              <tr>
+                <td>Nhân viên phụ trách</td>
+                <td><code>Chọn: Nguyễn Minh Tuấn (NV001)</code></td>
+              </tr>
+              <tr>
+                <td>NgayBan</td>
+                <td><code>15/02/2024</code></td>
+              </tr>
+              <tr>
+                <td>TenSanPham</td>
+                <td><code>Camera Sony Alpha A7 IV</code></td>
+              </tr>
+              <tr>
+                <td>SoLuong</td>
+                <td><code>2</code></td>
+              </tr>
+              <tr>
+                <td>DonGia</td>
+                <td><code>55,990,000</code></td>
+              </tr>
+              <tr>
+                <td>TinhTrang</td>
+                <td><code>Hoàn thành</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="step-list" style="margin-top: 12px;">
+          <li>Nhấn <strong>💾 Lưu đơn hàng</strong>.</li>
+          <li>Kiểm tra bảng <code>tblDonHang</code> — phải thấy DH013 mới được thêm.</li>
+        </ol>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Form có tiêu đề, ComboBox chọn nhân viên, 3 nút lệnh (Lưu, Thêm mới, Đóng).
+        Sau khi nhập DH013 qua Form, bảng <code>tblDonHang</code> có 13 bản ghi.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 10: REPORT DOANH THU ========== -->
+    <section class="doc-section" id="section-p10">
+      <div class="section-label">Phần 10</div>
+      <h2>📄 Tạo Report Doanh Thu theo Nhân Viên</h2>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Mở Report Wizard</div>
+        <ol class="step-list">
+          <li>Chọn tab <strong>Create</strong> → <strong>Report Wizard</strong>.</li>
+          <li>Chọn nguồn: <code>Query: qryThongKeDoanhThuNhanVien</code></li>
+          <li>Thêm tất cả các trường: <span class="field-tag-inline">HoTen</span> <span
+              class="field-tag-inline">PhongBan</span> <span class="field-tag-inline">SoDon</span> <span
+              class="field-tag-inline">TongDoanhThu</span> <span class="field-tag-inline">TongHoaHong</span></li>
+          <li>Nhấn <span class="btn-sim btn-blue">Next</span>.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 2</span> Nhóm dữ liệu theo PhongBan</div>
+        <ol class="step-list">
+          <li>Chọn trường <strong>PhongBan</strong>, nhấn <span class="btn-sim">></span> để nhóm theo phòng ban.</li>
+          <li>Nhấn <span class="btn-sim btn-blue">Next</span>.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 3</span> Sắp xếp và Summary Options</div>
+        <ol class="step-list">
+          <li>Sắp xếp theo <strong>TongDoanhThu</strong> → <strong>Descending</strong>.</li>
+          <li>Nhấn nút <strong>Summary Options...</strong> (quan trọng!).</li>
+          <li>Tại cột <strong>TongDoanhThu</strong> và <strong>TongHoaHong</strong>: tích chọn <strong>☑ Sum</strong>.
+          </li>
+          <li>Chọn <strong>Show Detail and Summary</strong>. Nhấn <span class="btn-sim btn-blue">OK</span>.</li>
+          <li>Nhấn <span class="btn-sim btn-blue">Next</span>.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 4</span> Bố cục và đặt tên</div>
+        <ol class="step-list">
+          <li>Chọn bố cục <strong>Stepped</strong>, hướng giấy <strong>Landscape</strong>.</li>
+          <li>Nhấn <span class="btn-sim btn-blue">Next</span>.</li>
+          <li>Đặt tên Report:
+            <div class="code-inline">rptDoanhThuNhanVien</div>
+          </li>
+          <li>Chọn <strong>Preview the report</strong> → <span class="btn-sim btn-orange">Finish</span>.</li>
+        </ol>
+      </div>
+
+      <div class="img-block">
+        <img src="img_report_preview.png" alt="Report rptDoanhThuNhanVien ở Print Preview nhóm theo phòng ban"
+          loading="lazy" />
+        <div class="img-caption">📸 Report <code>rptDoanhThuNhanVien</code> ở <strong>Print Preview</strong> – dữ liệu
+          nhóm theo Phòng Ban, mỗi nhóm có dòng <strong>Sum</strong> tổng doanh thu</div>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Report <code>rptDoanhThuNhanVien</code> hiển thị danh sách nhân viên nhóm
+        theo phòng ban, có dòng <strong>tổng cộng (Sum)</strong> cho từng phòng và tổng toàn bộ cuối Report.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 11: REPORT THỐNG KÊ ĐƠN HÀNG ========== -->
+    <section class="doc-section" id="section-p11">
+      <div class="section-label">Phần 11</div>
+      <h2>🏆 Tạo Report danh sách đơn hàng xếp loại</h2>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Các bước</span> Tạo Report từ Query qryXepLoaiDonHang</div>
+        <ol class="step-list">
+          <li>Chọn <strong>Create</strong> → <strong>Report Wizard</strong>.</li>
+          <li>Nguồn dữ liệu: <code>Query: qryXepLoaiDonHang</code></li>
+          <li>Thêm tất cả các trường có trong query.</li>
+          <li>Nhóm theo trường <strong>XepLoai</strong> (nhóm đơn hàng Lớn / Trung bình / Nhỏ).</li>
+          <li>Sắp xếp theo <strong>DoanhThu</strong> → <strong>Descending</strong>.</li>
+          <li>Summary Options: Sum cho cột <strong>DoanhThu</strong> và <strong>HoaHong</strong>.</li>
+          <li>Bố cục: <strong>Tabular</strong>, hướng giấy: <strong>Landscape</strong>.</li>
+          <li>Đặt tên:
+            <div class="code-inline">rptXepLoaiDonHang</div>
+          </li>
+          <li>Nhấn <span class="btn-sim btn-orange">Finish</span>.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Tùy chỉnh</span> Chỉnh tiêu đề trong Design View</div>
+        <ol class="step-list">
+          <li>Nhấn chuột phải vào Report → <strong>Design View</strong>.</li>
+          <li>Sửa tiêu đề trong <strong>Report Header</strong> thành:
+            <div class="code-inline">BÁO CÁO ĐƠN HÀNG XẾP LOẠI – TECHSTORE</div>
+          </li>
+          <li>Thêm Label ngày xuất bằng công thức tại Report Header:
+            <div class="code-block">="Ngày in: " & <span class="kw">Format</span>(<span class="var">Now()</span>, <span
+                class="str">"dd/mm/yyyy"</span>)</div>
+          </li>
+          <li>Lưu với <strong>Ctrl + S</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> Report <code>rptXepLoaiDonHang</code> nhóm đơn hàng theo Lớn/Trung bình/Nhỏ,
+        có dòng tổng cộng doanh thu mỗi nhóm và hiển thị ngày in tự động.
+      </div>
+    </section>
+
+    <!-- ========== PHẦN 12: XUẤT PDF ========== -->
+    <section class="doc-section" id="section-p12">
+      <div class="section-label">Phần 12</div>
+      <h2>📤 Xuất Report ra PDF</h2>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 1</span> Xuất Report doanh thu nhân viên</div>
+        <ol class="step-list">
+          <li>Mở Report <code>rptDoanhThuNhanVien</code>.</li>
+          <li>Chọn tab <strong>External Data</strong> → nhóm Export → nhấn <strong>PDF or XPS</strong>.</li>
+          <li>Đặt tên file:
+            <div class="code-inline">BaoCaoDoanhThuNhanVien.pdf</div>
+          </li>
+          <li>Chọn thư mục lưu, đảm bảo định dạng <strong>PDF (*.pdf)</strong>.</li>
+          <li>Nhấn <span class="btn-sim btn-orange">Publish</span>.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <div class="step-header"><span class="step-badge">Bước 2</span> Xuất Report xếp loại đơn hàng</div>
+        <ol class="step-list">
+          <li>Mở Report <code>rptXepLoaiDonHang</code>.</li>
+          <li>Tương tự, xuất sang PDF với tên:
+            <div class="code-inline">BaoCaoXepLoaiDonHang.pdf</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="callout callout-success">
+        <strong>✅ Kết quả cần đạt:</strong> 2 file PDF được tạo, có thể mở và đọc được bằng PDF viewer. Kiểm tra số liệu
+        doanh thu khớp với dữ liệu trong Query.
+      </div>
+    </section>
+
+    <!-- ========== NỘP BÀI ========== -->
+    <section class="doc-section" id="section-submit">
+      <div class="section-label">Nộp bài</div>
+      <h2>📤 Yêu cầu nộp bài</h2>
+      <p>Học viên cần nộp <strong>3 sản phẩm</strong> sau khi hoàn thành bài thực hành:</p>
+      <div class="submit-cards submit-cards-3">
+        <div class="submit-card">
+          <div class="submit-icon">🗄️</div>
+          <div>
+            <div class="submit-title">File Access Database</div>
+            <div class="code-inline">QuanLyBanHang.accdb</div>
+            <p>Chứa: 2 bảng, Relationship, 4 Query, Form ComboBox, 2 Report.</p>
+          </div>
+        </div>
+        <div class="submit-card">
+          <div class="submit-icon">📄</div>
+          <div>
+            <div class="submit-title">PDF Doanh thu NV</div>
+            <div class="code-inline">BaoCaoDoanhThuNhanVien.pdf</div>
+            <p>Xuất từ Report <code>rptDoanhThuNhanVien</code>.</p>
+          </div>
+        </div>
+        <div class="submit-card">
+          <div class="submit-icon">📋</div>
+          <div>
+            <div class="submit-title">PDF Xếp loại đơn hàng</div>
+            <div class="code-inline">BaoCaoXepLoaiDonHang.pdf</div>
+            <p>Xuất từ Report <code>rptXepLoaiDonHang</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="submit-drive-box">
+        <div class="submit-drive-info">
+          <div class="submit-drive-title">📁 Cách đặt tên thư mục trên Drive</div>
+          <div class="submit-drive-format">
+            <span class="drive-tag">MaSinhVien</span>
+            <span class="drive-sep">_</span>
+            <span class="drive-tag drive-tag-name">TenSinhVien</span>
+            <span class="drive-sep">_</span>
+            <span class="drive-tag drive-tag-lab">BTTH</span>
+          </div>
+          <div class="submit-drive-example">Ví dụ: <code>SV001_NguyenVanAn_BTTH</code></div>
+        </div>
+        <a href="#" target="_blank" rel="noopener noreferrer" id="btn-submit-main" class="btn-submit-main">
+          <span class="btn-submit-icon">📤</span>
+          <span>
+            <strong>Nộp bài tại đây</strong>
+            <small>Google Drive</small>
+          </span>
+          <span class="btn-submit-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== ĐÁNH GIÁ ========== -->
+    <section class="doc-section" id="section-score">
+      <div class="section-label">Đánh giá</div>
+      <h2>⭐ Tiêu chí đánh giá (10 điểm)</h2>
+      <div class="score-list">
+        <div class="score-item"><span class="score-name">Tạo đúng 2 bảng với đầy đủ trường và kiểu dữ liệu</span><span
+            class="score-pt">1.5 điểm</span></div>
+        <div class="score-item"><span class="score-name">Thiết lập đúng Relationship 1-∞ có Referential
+            Integrity</span><span class="score-pt">1 điểm</span></div>
+        <div class="score-item"><span class="score-name">Nhập đầy đủ dữ liệu mẫu (≥ 5 NV, ≥ 12 đơn hàng)</span><span
+            class="score-pt">0.5 điểm</span></div>
+        <div class="score-item"><span class="score-name">Query JOIN hiển thị đúng thông tin 2 bảng</span><span
+            class="score-pt">1.5 điểm</span></div>
+        <div class="score-item"><span class="score-name">Query tính DoanhThu và HoaHong đúng công thức</span><span
+            class="score-pt">1 điểm</span></div>
+        <div class="score-item"><span class="score-name">Query IIF() xếp loại đúng Lớn/Trung bình/Nhỏ</span><span
+            class="score-pt">1 điểm</span></div>
+        <div class="score-item"><span class="score-name">Query GROUP BY thống kê doanh thu đúng theo NV</span><span
+            class="score-pt">1 điểm</span></div>
+        <div class="score-item"><span class="score-name">Form ComboBox chọn NV hoạt động, có 3 nút lệnh</span><span
+            class="score-pt">1.5 điểm</span></div>
+        <div class="score-item"><span class="score-name">2 Report có nhóm dữ liệu và dòng tổng cộng, xuất
+            PDF</span><span class="score-pt">1 điểm</span></div>
+        <div class="score-item total"><span class="score-name"><strong>Tổng</strong></span><span
+            class="score-pt"><strong>10 điểm</strong></span></div>
+      </div>
+    </section>
+
+    <!-- ========== MỞ RỘNG ========== -->
+    <section class="doc-section" id="section-extend">
+      <div class="section-label">Mở rộng</div>
+      <h2>🚀 Bài tập mở rộng (Bonus)</h2>
+      <p>Sau khi hoàn thành bài chính, thử thách bản thân với các yêu cầu nâng cao sau:</p>
+      <div class="extend-grid">
+        <div class="extend-card"><span class="extend-num">01</span>
+          <p>Thêm bảng <strong>tblSanPham</strong> lưu thông tin sản phẩm, tạo Relationship 3 bảng.</p>
+        </div>
+        <div class="extend-card"><span class="extend-num">02</span>
+          <p>Tạo <strong>Query tham số</strong> (Parameter Query): lọc đơn hàng theo khoảng thời gian do người dùng
+            nhập.</p>
+        </div>
+        <div class="extend-card"><span class="extend-num">03</span>
+          <p>Tạo <strong>Action Query (Update Query)</strong> để tự động cập nhật TinhTrang từ "Đang xử lý" sang "Hoàn
+            thành" sau 7 ngày.</p>
+        </div>
+        <div class="extend-card"><span class="extend-num">04</span>
+          <p>Thêm <strong>SubForm</strong> vào Form nhân viên để hiển thị danh sách đơn hàng của NV đó ngay bên dưới.
+          </p>
+        </div>
+        <div class="extend-card"><span class="extend-num">05</span>
+          <p>Tạo <strong>Macro</strong> tự động mở Form nhập đơn hàng khi database khởi động.</p>
+        </div>
+        <div class="extend-card"><span class="extend-num">06</span>
+          <p>Tạo Dashboard Report tổng hợp: tổng doanh thu cả công ty, top 3 nhân viên, tỷ lệ đơn hàng theo trạng thái.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TỔNG KẾT ========== -->
+    <section class="doc-section" id="section-summary">
+      <div class="section-label">Tổng kết</div>
+      <h2>✅ Tổng kết kiến thức</h2>
+      <p>Qua bài thực hành nâng cao này, học viên đã nắm được các kỹ thuật Access chuyên sâu hơn:</p>
+      <div class="summary-grid">
+        <div class="summary-card sc-blue">
+          <div class="sc-icon">🔗</div>
+          <div class="sc-name">Relationship</div>
+          <div class="sc-desc">Thiết lập quan hệ 1-nhiều, đảm bảo toàn vẹn tham chiếu giữa các bảng.</div>
+        </div>
+        <div class="summary-card sc-purple">
+          <div class="sc-icon">⚙️</div>
+          <div class="sc-name">Query nâng cao</div>
+          <div class="sc-desc">JOIN 2 bảng, Calculated Field, IIF(), GROUP BY với Totals.</div>
+        </div>
+        <div class="summary-card sc-green">
+          <div class="sc-icon">📝</div>
+          <div class="sc-name">Form ComboBox</div>
+          <div class="sc-desc">Lookup ComboBox tra cứu bảng phụ, Command Button điều hướng.</div>
+        </div>
+        <div class="summary-card sc-orange">
+          <div class="sc-icon">📊</div>
+          <div class="sc-name">Report chuyên nghiệp</div>
+          <div class="sc-desc">Nhóm dữ liệu, Summary Options (Sum/Count), ngày in tự động.</div>
+        </div>
+      </div>
+      <div class="diff-roadmap">
+        <div class="road-item road-done">✅ Cơ bản: 1 bảng, Query đơn, Form Wizard, Report Wizard</div>
+        <div class="road-arrow">→</div>
+        <div class="road-item road-current">🔥 Bài này: 2 bảng + Relationship, JOIN, IIF, ComboBox, Report có nhóm</div>
+        <div class="road-arrow">→</div>
+        <div class="road-item road-next">🚀 Tiếp theo: 3+ bảng, SubForm, Macro, VBA cơ bản</div>
+      </div>
+      <div class="final-cta">
+        🎉 <strong>Chúc mừng! Bạn đã hoàn thành bài thực hành Access Nâng Cao!</strong>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <p>Trung tâm đào tạo RE · Bài Thực Hành Microsoft Access Nâng Cao · 2024</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
